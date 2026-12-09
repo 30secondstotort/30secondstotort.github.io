@@ -1,0 +1,501 @@
+/* Game cards and everything inside them, except for the animated layers (see effects.css). */
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.card {
+  --link-underline: rgb(255 255 255 / 50%);
+
+  position: relative;
+  isolation: isolate;
+  contain: layout paint;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 620px;
+  padding: 52px 44px 0;
+  overflow: hidden;
+  border-radius: 28px;
+  color: #fff;
+  text-align: center;
+
+  /* Hidden until js/ui/card-reveal.js finds it ready. Without scripts it shows up by itself. */
+  animation: card-appear 0.6s 3s backwards;
+}
+
+.card.is-ready {
+  animation: none;
+}
+
+.card.is-appearing {
+  animation: card-appear 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card.is-appearing {
+    animation: none;
+  }
+}
+
+.card--wide {
+  grid-column: 1 / -1;
+  min-height: 680px;
+}
+
+.card--bright {
+  --link-underline: rgb(0 0 0 / 35%);
+
+  color: #1d1d1f;
+}
+
+.card__studio {
+  font-size: 17px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.card__title {
+  margin-top: 4px;
+  font-size: clamp(40px, 5vw, 60px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.card__tagline {
+  margin-top: 6px;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  opacity: 0.95;
+}
+
+.card__text {
+  max-width: 36ch;
+  margin-top: 12px;
+  font-size: 19px;
+  line-height: 1.35;
+  opacity: 0.92;
+}
+
+.card__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 20px;
+  font-size: 17px;
+}
+
+.card__links a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 3px;
+}
+
+.card__links a:hover {
+  text-decoration-color: currentcolor;
+}
+
+.card__media {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 40px;
+}
+
+/* Awards framed by two laurel branches */
+.awards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 34px;
+  margin-top: 22px;
+}
+
+.awards + .card__links {
+  margin-top: 18px;
+}
+
+.award {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.award::before,
+.award::after {
+  content: '';
+  width: 26px;
+  height: 60px;
+  background: currentcolor;
+  opacity: 0.9;
+  -webkit-mask: url('../assets/icons/laurel-branch.svg') center / contain no-repeat;
+  mask: url('../assets/icons/laurel-branch.svg') center / contain no-repeat;
+}
+
+.award::after {
+  transform: scaleX(-1);
+}
+
+.award b {
+  display: block;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.award span {
+  display: block;
+  max-width: 15ch;
+  margin: 2px auto 0;
+  font-size: 12px;
+  line-height: 1.25;
+  opacity: 0.8;
+}
+
+/* Device frames around videos and screenshots */
+.phone {
+  position: relative;
+  flex: 0 0 auto;
+  box-sizing: content-box;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border: 7px solid #111;
+  border-radius: 30px;
+  background: #111;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 45%);
+}
+
+.phone img,
+.phone video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.phone video {
+  position: absolute;
+  inset: 0;
+  background: #111;
+}
+
+/* js/ui/videos.js */
+.phone__first-frame {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.phone__first-frame.is-off {
+  opacity: 0;
+}
+
+.phone--portrait {
+  width: 190px;
+  margin-bottom: -26px;
+}
+
+.phone--main {
+  width: 214px;
+}
+
+.phone--landscape {
+  width: min(560px, 90%);
+  margin-bottom: 46px;
+  border-radius: 26px;
+}
+
+.phone--large {
+  width: min(760px, 94%);
+}
+
+.phone--tablet {
+  width: 340px;
+  margin-bottom: 40px;
+  border-radius: 24px;
+}
+
+/* One look per game */
+.card--owners-club {
+  background: radial-gradient(100% 80% at 50% 0%, #2c3e66 0%, #16213d 55%, #0a1022 100%);
+}
+
+.card--hole-io {
+  background: radial-gradient(120% 80% at 50% 0%, #7b61ff 0%, #3b1fb5 45%, #16084d 100%);
+}
+
+.card--bowmasters {
+  background: linear-gradient(180deg, #5fd0c9 0%, #2e9a8f 60%, #1f6f68 100%);
+}
+
+.card--tank-stars {
+  background: linear-gradient(180deg, #2b2a7a 0%, #1a1550 70%, #120e38 100%);
+}
+
+.card--pocket-space {
+  background: radial-gradient(90% 70% at 50% 100%, #3a2bb8 0%, #1a1260 50%, #07041f 100%);
+}
+
+.card--partymasters {
+  background: linear-gradient(180deg, #ffd24a 0%, #ff9f1c 60%, #e8650c 100%);
+}
+
+.card--domino-delights {
+  background: linear-gradient(180deg, #bff07a 0%, #7bcf4a 55%, #4f9d2f 100%);
+}
+
+.card--domino-delights .card__media {
+  position: relative;
+}
+
+.card--domino-delights .phone--side {
+  z-index: 0;
+  margin-bottom: -92px;
+  transform-origin: 50% 100%;
+}
+
+.card--domino-delights .phone--side:first-child {
+  transform: translateX(96px) rotate(-8deg);
+}
+
+.card--domino-delights .phone--side:last-child {
+  transform: translateX(-96px) rotate(8deg);
+}
+
+.card--domino-delights .phone--tablet {
+  z-index: 1;
+  box-shadow: 0 40px 80px -24px rgb(0 0 0 / 55%);
+}
+
+.card--solitaire-fortune {
+  background: linear-gradient(180deg, #8f4bf0 0%, #5b1fc4 60%, #3a0f8a 100%);
+}
+
+.card--solitaire-fortune::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('../assets/effects/card-suits.svg') 0 0 / 112px;
+  opacity: 0.115;
+  pointer-events: none;
+}
+
+/* The pattern nearly disappears behind the text. */
+.card--solitaire-fortune::before,
+.gold-foil {
+  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 5%) 0%, rgb(0 0 0 / 8%) 30%, #000 52%);
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / 5%) 0%, rgb(0 0 0 / 8%) 30%, #000 52%);
+}
+
+.card--racemasters {
+  min-height: 0;
+  background: linear-gradient(180deg, #f7a072 0%, #d9603b 60%, #8c3420 100%);
+}
+
+.race-car {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 94%;
+  margin-bottom: clamp(38px, 11%, 46px);
+  will-change: transform;
+}
+
+.race-car .phone {
+  z-index: 1;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.race-car__exhaust {
+  position: absolute;
+  bottom: 14px;
+  left: -22px;
+  z-index: 0;
+  width: 54px;
+  height: 30px;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 30%));
+}
+
+.race-car__wheel {
+  position: absolute;
+  bottom: 0;
+  z-index: 2;
+  width: 19%;
+  max-width: 76px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 6px 10px rgb(0 0 0 / 35%);
+  transform: translateY(47%);
+}
+
+.race-car__wheel--rear {
+  left: 14%;
+}
+
+.race-car__wheel--front {
+  right: 14%;
+}
+
+.race-car__wheel img {
+  width: 100%;
+  height: 100%;
+  animation: spin 0.5s linear infinite;
+  will-change: transform;
+}
+
+/* The highlight stays still while the wheel turns. */
+.race-car__wheel::after {
+  content: '';
+  position: absolute;
+  inset: 4.69%;
+  border-radius: 50%;
+  background: radial-gradient(
+    75% 75% at 34% 28%,
+    rgb(255 255 255 / 22%),
+    rgb(255 255 255 / 0%) 45%,
+    rgb(0 0 0 / 0%) 80%,
+    rgb(0 0 0 / 28%)
+  );
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.card--more {
+  min-height: 0;
+  background: linear-gradient(180deg, #3a3f55 0%, #262a3b 60%, #171a26 100%);
+}
+
+.card--more .card__title {
+  font-size: clamp(34px, 4vw, 50px);
+}
+
+.card--more .card__text b {
+  font-weight: 600;
+}
+
+.mini-games {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 14px;
+  width: 100%;
+  max-width: 380px;
+  margin: auto 0 36px;
+  padding-top: 22px;
+}
+
+.mini-games li {
+  display: flex;
+  flex: 0 0 calc((100% - 28px) / 3);
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.mini-games img {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 6px;
+  border-radius: 22.5%;
+  box-shadow: 0 10px 24px -10px rgb(0 0 0 / 60%);
+}
+
+.mini-games b {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mini-games span {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* Every shipped game */
+.all-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 30px 14px;
+}
+
+.all-games li {
+  font-size: 14px;
+  text-align: center;
+}
+
+.all-games img {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 10px;
+  border-radius: 22.5%;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+
+.all-games small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.all-games a {
+  color: inherit;
+}
+
+@media (max-width: 820px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 0;
+    padding: 44px 24px 0;
+  }
+
+  .phone--portrait {
+    width: 140px;
+  }
+
+  .phone--main {
+    width: 160px;
+  }
+
+  .phone--side {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .phone--tablet {
+    width: min(300px, 86%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .race-car__wheel img {
+    animation: none;
+  }
+}

@@ -1,0 +1,162 @@
+/* Design tokens, reset and shared primitives. */
+
+:root {
+  --background: #fbfbfd;
+  --background-alt: #f2f2f5;
+  --surface: #fff;
+  --text: #1d1d1f;
+  --text-muted: #6e6e73;
+  --line: #d2d2d7;
+  --accent: #06c;
+  --role-lead: #0071e3;
+  --role-developer: #c7c7cc;
+  --font:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --page-margin: 22px;
+}
+
+/* The dark palette is listed twice: once for the "auto" theme, once for an explicit choice. */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] {
+    --background: #000;
+    --background-alt: #161617;
+    --surface: #1c1c1e;
+    --text: #f5f5f7;
+    --text-muted: #86868b;
+    --line: #333336;
+    --accent: #2997ff;
+    --role-lead: #2997ff;
+    --role-developer: #48484a;
+  }
+}
+
+:root[data-theme='dark'] {
+  --background: #000;
+  --background-alt: #161617;
+  --surface: #1c1c1e;
+  --text: #f5f5f7;
+  --text-muted: #86868b;
+  --line: #333336;
+  --accent: #2997ff;
+  --role-lead: #2997ff;
+  --role-developer: #48484a;
+
+  color-scheme: only dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: only light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--background);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font: 17px/1.47 var(--font);
+  letter-spacing: -0.022em;
+  -webkit-font-smoothing: antialiased;
+
+  /* The cards are toys to click on: a stray text selection would get in the way. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a[href^='mailto'] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 max(var(--page-margin), env(safe-area-inset-right)) 0 max(var(--page-margin), env(safe-area-inset-left));
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 980px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 17px;
+}
+
+.button:hover {
+  text-decoration: none;
+  filter: brightness(1.08);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 30px;
+  font-size: 19px;
+}
+
+.section-heading {
+  padding: 110px 0 48px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  font-size: clamp(36px, 5.5vw, 64px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.section-heading p {
+  max-width: 40ch;
+  margin: 14px auto 0;
+  color: var(--text-muted);
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

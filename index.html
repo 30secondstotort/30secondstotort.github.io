@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Oleg Batura — Lead Unity Developer</title>
+    <meta name="description" content="Lead Unity developer. Mobile games with 1B+ installs: Hole.io, Bowmasters, Tank Stars." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
+    <link rel="canonical" href="https://30secondstotort.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://30secondstotort.github.io/" />
+    <meta property="og:title" content="Oleg Batura — Lead Unity Developer" />
+    <meta property="og:description" content="Mobile games with 1B+ installs: Hole.io, Bowmasters, Tank Stars." />
+    <meta property="og:image" content="https://30secondstotort.github.io/assets/link-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Oleg Batura, Lead Unity Developer. I build hit mobile games." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Runs before first paint, so a saved theme never flashes. The rest of the theme code is in js/ui/theme.js. -->
+    <script>
+      (() => {
+        let theme = 'auto';
+        try {
+          theme = localStorage.getItem('theme') || 'auto';
+        } catch {
+          /* storage is blocked */
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
+    <!-- Raise v with every change, so that a browser does not use old styles from its cache with a new page. -->
+    <link rel="stylesheet" href="css/base.css?v=10" />
+    <link rel="stylesheet" href="css/layout.css?v=10" />
+    <link rel="stylesheet" href="css/hero.css?v=10" />
+    <link rel="stylesheet" href="css/games.css?v=10" />
+    <link rel="stylesheet" href="css/effects.css?v=10" />
+    <link rel="stylesheet" href="css/career.css?v=10" />
+    <link rel="stylesheet" href="css/achievements.css?v=10" />
+    <script type="module" src="js/main.js?v=10"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-header__nav container" aria-label="Main">
+        <a class="site-header__name" href="#top">Oleg Batura</a>
+        <ul class="site-header__links">
+          <li><a href="#games">Games</a></li>
+          <li><a href="#career">Career</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="site-header__cv" href="cv.pdf" download>Download CV</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero container">
+        <img class="hero__photo" src="assets/oleg-batura.jpg" alt="Oleg Batura" />
+        <p class="hero__name">Oleg Batura, <span class="nowrap">Lead Unity Developer, AI-native</span></p>
+        <h1 class="hero__title">I build hit mobile games.</h1>
+        <p class="hero__lead">Ten years of making them in Unity and leading the teams that ship&nbsp;them.</p>
+        <div class="actions"><a class="button" href="mailto:30secondstotort@gmail.com">Get in touch</a><a href="#games">See the games</a></div>
+        <div class="icon-marquee" role="group" aria-label="Games I worked on">
+          <div class="icon-marquee__track">
+            <img src="assets/games/owners-club/icon.jpg" alt="Owners Club" />
+            <img src="assets/games/hole-io/icon.jpg" alt="Hole.io" />
+            <img src="assets/games/bowmasters/icon.jpg" alt="Bowmasters" />
+            <img src="assets/games/tank-stars/icon.jpg" alt="Tank Stars" />
+            <img src="assets/games/partymasters/icon.jpg" alt="Partymasters" />
+            <img src="assets/games/domino-delights/icon.jpg" alt="Domino Delights" />
+            <img src="assets/games/zombie-match-3d/icon.jpg" alt="Zombie Match 3D" />
+            <img src="assets/games/pocket-space/icon.jpg" alt="Pocket Space" />
+            <img src="assets/games/dna-evolution-3d/icon.jpg" alt="DNA Evolution 3D" />
+            <img src="assets/games/racemasters/icon.jpg" alt="Racemasters" />
+            <img src="assets/games/shoot-up/icon.jpg" alt="Shoot Up" />
+            <img src="assets/games/kitten-gun/icon.jpg" alt="Kitten Gun" />
+            <img src="assets/games/solitaire-fortune/icon.jpg" alt="Solitaire Fortune" />
+            <img src="assets/games/sudoku-friends/icon.jpg" alt="Sudoku Friends" />
+          </div>
+        </div>
+      </section>
+
+      <section class="stats container" aria-label="Career in numbers">
+        <p class="stat"><b>1B+</b><span>installs</span></p>
+        <p class="stat"><b>10+</b><span>years in mobile games</span></p>
+        <p class="stat"><b>14</b><span>games shipped</span></p>
+        <p class="stat"><b>3+</b><span>years as lead</span></p>
+      </section>
+
+      <section class="container" id="games">
+        <header class="section-heading">
+          <h2>Games I built.</h2>
+          <p>From hyper-casual hits to live multiplayer, from the first prototype to global release.</p>
+        </header>
+        <div class="cards">
+          <article class="card card--wide card--owners-club" data-game="owners-club" data-effect="sunset">
+            <p class="card__studio">Invincible GG, 2026–now</p>
+            <h3 class="card__title">Owners Club</h3>
+            <p class="card__text">
+              A horse racing game where players train AI horses. I build its core gameplay: horse progression, gear, and race analysis that turns simulations into goals for
+              players.
+            </p>
+            <ul class="awards">
+              <li class="award">
+                <div><b>85,000</b><span>registered players</span></div>
+              </li>
+              <li class="award">
+                <div><b>27,500</b><span>players own Web3 assets</span></div>
+              </li>
+            </ul>
+            <div class="card__links">
+              <a href="https://apps.apple.com/us/app/owners-club/id1466296310" target="_blank" rel="noopener">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=com.invincibleGG.OwnersClub" target="_blank" rel="noopener">Google Play</a>
+              <a href="https://ownersclub.invinciblegg.com/" target="_blank" rel="noopener">Website</a>
+            </div>
+            <div class="card__media">
+              <div class="phone phone--landscape phone--large" style="--ratio: 962 / 444">
+                <video
+                  src="assets/games/owners-club/gameplay.mp4"
+                  poster="assets/games/owners-club/gameplay-poster.jpg"
+                  aria-label="Owners Club gameplay"
+                  preload="none"
+                  muted
+                  loop
+                  playsinline
+                ></video>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--wide card--hole-io" data-game="hole-io" data-effect="hole-game">
+            <p class="card__studio">Voodoo, 2023–2024</p>
+            <h3 class="card__title">Hole.io</h3>
+            <p class="card__tagline">Chances are, it’s on your phone too.</p>
+            <p class="card__text">Rebuilt the core and LiveOps architecture of a global hit, and boosted its performance. Then came its biggest year&nbsp;ever.</p>
+            <ul class="awards">
+              <li class="award">
+                <div><b>#5</b><span>most installed game worldwide, Feb&nbsp;2025</span></div>
+              </li>
+              <li class="award">
+                <div><b>120M</b><span>installs in 2025, a&nbsp;record&nbsp;year</span></div>
+              </li>
+              <li class="award">
+                <div><b>390M+</b><span>installs on Google&nbsp;Play</span></div>
+              </li>
+            </ul>
+            <div class="card__links">
+              <a href="https://apps.apple.com/us/app/hole-io-original-hole-game/id1389111413" target="_blank" rel="noopener">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=io.voodoo.holeio" target="_blank" rel="noopener">Google Play</a>
+            </div>
+            <div class="card__media">
+              <div class="phone phone--portrait phone--side" style="--ratio: 506 / 900">
+                <img src="assets/games/hole-io/screenshot-1.jpg" alt="Hole.io screenshot" loading="lazy" />
+              </div>
+              <div class="phone phone--portrait phone--main" style="--ratio: 444 / 962">
+                <video
+                  src="assets/games/hole-io/gameplay.mp4"
+                  poster="assets/games/hole-io/gameplay-poster.jpg"
+                  aria-label="Hole.io gameplay"
+                  preload="none"
+                  muted
+                  loop
+                  playsinline
+                ></video>
+              </div>
+              <div class="phone phone--portrait phone--side" style="--ratio: 506 / 900">
+                <img src="assets/games/hole-io/screenshot-2.jpg" alt="Hole.io screenshot" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--bowmasters" data-game="bowmasters" data-effect="duel">
+            <p class="card__studio">Playgendary, 2016–2019</p>
+            <h3 class="card__title">Bowmasters</h3>
+            <p class="card__text">Physics duels with ragdolls, kept live for millions of players.</p>
+            <ul class="awards">
+              <li class="award">
+                <div><b>150M+</b><span>installs on Google&nbsp;Play</span></div>
+              </li>
+              <li class="award">
+                <div><b>$4M</b><span>revenue in one quarter, Q3 2018</span></div>
+              </li>
+            </ul>
+            <div class="card__links">
+              <a href="https://apps.apple.com/us/app/bowmasters-multiplayer-games/id1118431695" target="_blank" rel="noopener">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=com.playgendary.bowmasters" target="_blank" rel="noopener">Google Play</a>
+            </div>
+            <div class="card__media">
+              <div class="phone phone--landscape" style="--ratio: 1080 / 498">
+                <video
+                  src="assets/games/bowmasters/gameplay.mp4"
+                  poster="assets/games/bowmasters/gameplay-poster.jpg"
+                  aria-label="Bowmasters gameplay"
+                  preload="none"
+                  muted
+                  loop
+                  playsinline
+                ></video>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--tank-stars" data-game="tank-stars">
+            <p class="card__studio">Playgendary, 2016–2019</p>
+            <h3 class="card__title">Tank Stars</h3>
+            <p class="card__text">Turn-based tank battles, built from scratch and run as a live game.</p>
+            <ul class="awards">
+              <li class="award">
+                <div><b>100M+</b><span>installs on Google&nbsp;Play</span></div>
+              </li>
+              <li class="award">
+                <div><b>4.7★</b><span>from 2.9M player reviews</span></div>
+              </li>
+            </ul>
+            <div class="card__links">
+              <a href="https://apps.apple.com/us/app/tank-stars/id1347123739" target="_blank" rel="noopener">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=com.playgendary.tanks" target="_blank" rel="noopener">Google Play</a>
+            </div>
+            <div class="card__media">
+              <div class="phone phone--landscape" style="--ratio: 960 / 540">
+                <video
+                  src="assets/games/tank-stars/gameplay.mp4"
+                  poster="assets/games/tank-stars/gameplay-poster.jpg"
+                  aria-label="Tank Stars trailer"
+                  preload="none"
+                  muted
+                  loop
+                  playsinline
+                ></video>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--wide card--pocket-space" data-game="pocket-space" data-effect="starfield">
+            <p class="card__studio">Hexacore, 2021–2023. Lead developer</p>
+            <h3 class="card__title">Pocket Space</h3>
+            <p class="card__text">A multiplayer Web3 game built from scratch on deterministic netcode. I led the team from hiring to launch.</p>
+
+            <div class="card__links">
+              <a href="https://www.youtube.com/@pocketspacegg" target="_blank" rel="noopener">Trailers on YouTube</a>
+              <a href="https://x.com/pocketspacegg" target="_blank" rel="noopener">Pocket Space on X</a>
+            </div>
+            <div class="card__media">
+              <div class="phone phone--landscape phone--large" style="--ratio: 960 / 540">
+                <video
+                  src="assets/games/pocket-space/gameplay.mp4"
+                  poster="assets/games/pocket-space/gameplay-poster.jpg"
+                  aria-label="Pocket Space trailer"
+                  preload="none"
+                  muted
+                  loop
+                  playsinline
+                ></video>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--wide card--bright card--domino-delights" data-game="domino-delights" data-effect="meadow sunshine ladybug">
+            <p class="card__studio">Harmony Games, 2024–2025. Lead developer</p>
+            <h3 class="card__title">Domino Delights</h3>
+            <p class="card__text">I designed the client architecture from scratch. Two games have shipped on it.</p>
+
+            <div class="card__links">
+              <a href="https://apps.apple.com/us/app/domino-delights/id6736374327" target="_blank" rel="noopener">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=com.harmonygames.dominodelights" target="_blank" rel="noopener">Google Play</a>
+            </div>
+            <div class="card__media">
+              <div class="phone phone--portrait phone--side" style="--ratio: 414 / 896">
+                <img src="assets/games/domino-delights/screenshot-1.jpg" alt="Domino Delights screenshot" loading="lazy" />
+              </div>
+              <div class="phone phone--tablet" style="--ratio: 600 / 800">
+                <video
+                  src="assets/games/domino-delights/gameplay.mp4"
+                  poster="assets/games/domino-delights/gameplay-poster.jpg"
+                  aria-label="Domino Delights gameplay"
+                  preload="none"
+                  muted
+                  loop
+                  playsinline
+                ></video>
+              </div>
+              <div class="phone phone--portrait phone--side" style="--ratio: 414 / 896">
+                <img src="assets/games/domino-delights/screenshot-2.jpg" alt="Domino Delights screenshot" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--solitaire-fortune" data-game="solitaire-fortune" data-effect="gold-foil">
+            <p class="card__studio">Tripledot, 2019–2021. Lead developer</p>
+            <h3 class="card__title">Solitaire Fortune</h3>
+            <p class="card__text">I led Tripledot Fortune, a platform for real-money skill games. Solitaire Fortune and Bingo Fortune were built on&nbsp;it.</p>
+
+            <div class="card__media">
+              <div class="phone phone--portrait phone--side" style="--ratio: 416 / 900">
+                <img src="assets/games/solitaire-fortune/screenshot-2.jpg" alt="Solitaire Fortune screenshot" loading="lazy" />
+              </div>
+              <div class="phone phone--portrait phone--main" style="--ratio: 416 / 900">
+                <img src="assets/games/solitaire-fortune/screenshot-1.jpg" alt="Solitaire Fortune screenshot" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--bright card--partymasters" data-game="partymasters" data-effect="money-rain">
+            <p class="card__studio">Playgendary, 2016–2019</p>
+            <h3 class="card__title">Partymasters</h3>
+            <p class="card__text">An idle party game from the Playgendary hit series.</p>
+
+            <div class="card__links">
+              <a href="https://apps.apple.com/us/app/partymasters-fun-idle-game/id1323088931" target="_blank" rel="noopener">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=com.playgendary.partymasters" target="_blank" rel="noopener">Google Play</a>
+            </div>
+            <div class="card__media">
+              <div class="phone phone--portrait phone--main" style="--ratio: 390 / 846">
+                <video
+                  src="assets/games/partymasters/gameplay.mp4"
+                  poster="assets/games/partymasters/gameplay-poster.jpg"
+                  aria-label="Partymasters gameplay"
+                  preload="none"
+                  muted
+                  loop
+                  playsinline
+                ></video>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--racemasters" data-game="racemasters" data-effect="race-car">
+            <p class="card__studio">Playgendary, 2019</p>
+            <h3 class="card__title">Racemasters</h3>
+            <p class="card__text">Car battles with upgrades, from the same series.</p>
+
+            <div class="card__links">
+              <a href="https://apps.apple.com/us/app/racemasters-clash-of-cars/id1449464432" target="_blank" rel="noopener">App Store</a>
+            </div>
+            <div class="card__media">
+              <div class="race-car">
+                <div class="phone phone--landscape" style="--ratio: 962 / 444">
+                  <video
+                    src="assets/games/racemasters/gameplay.mp4"
+                    poster="assets/games/racemasters/gameplay-poster.jpg"
+                    aria-label="Racemasters gameplay"
+                    preload="none"
+                    muted
+                    loop
+                    playsinline
+                  ></video>
+                </div>
+                <img class="race-car__exhaust" src="assets/games/racemasters/exhaust.svg" alt="" />
+                <div class="race-car__wheel race-car__wheel--rear"><img src="assets/games/racemasters/wheel.svg" alt="" /></div>
+                <div class="race-car__wheel race-car__wheel--front"><img src="assets/games/racemasters/wheel.svg" alt="" /></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--more">
+            <p class="card__studio">Also shipped</p>
+            <h3 class="card__title">Five more games.</h3>
+            <p class="card__text">Across <b>Playgendary</b>, <b>Tripledot</b>, <b>Hexacore</b> and <b>Harmony&nbsp;Games</b>.</p>
+            <ul class="mini-games">
+              <li><img src="assets/games/shoot-up/icon.jpg" alt="" loading="lazy" /><b>Shoot Up</b><span>Playgendary</span></li>
+              <li><img src="assets/games/kitten-gun/icon.jpg" alt="" loading="lazy" /><b>Kitten Gun</b><span>Playgendary</span></li>
+              <li><img src="assets/games/sudoku-friends/icon.jpg" alt="" loading="lazy" /><b>Sudoku Friends</b><span>Tripledot</span></li>
+              <li><img src="assets/games/dna-evolution-3d/icon.jpg" alt="" loading="lazy" /><b>DNA Evolution 3D</b><span>Hexacore</span></li>
+              <li><img src="assets/games/zombie-match-3d/icon.jpg" alt="" loading="lazy" /><b>Zombie Match 3D</b><span>Harmony Games</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="career container" id="career">
+        <header class="section-heading">
+          <h2>Ten years. Six studios.</h2>
+          <p>Three of them as lead.</p>
+        </header>
+
+        <div
+          class="timeline"
+          role="img"
+          aria-label="Career timeline 2016 to 2026: Playgendary, Tripledot Studios, Hexacore, Voodoo, Harmony Games, Invincible GG. Lead roles at Tripledot, Hexacore and Harmony Games."
+        >
+          <div class="timeline__logos">
+            <img src="assets/companies/playgendary.jpg" alt="Playgendary" title="Playgendary" style="--at: 14.228%" />
+            <img src="assets/companies/tripledot-studios.jpg" alt="Tripledot Studios" title="Tripledot Studios" style="--at: 38.211%" />
+            <img src="assets/companies/hexacore.jpg" alt="Hexacore" title="Hexacore" style="--at: 55.691%" />
+            <img src="assets/companies/voodoo.jpg" alt="Voodoo" title="Voodoo" style="--at: 70.325%" />
+            <img src="assets/companies/harmony-games.jpg" alt="Harmony Games" title="Harmony Games" style="--at: 83.333%" />
+            <img src="assets/companies/invincible-gg.jpg" alt="Invincible GG" title="Invincible GG" style="--at: 95.528%" />
+          </div>
+          <div class="timeline__track">
+            <span style="--at: 0%; --length: 28.455%"></span>
+            <span style="--at: 28.455%; --length: 19.512%; --lead-from: calc(58.3% + 2.33px)"></span>
+            <span style="--at: 47.967%; --length: 15.447%; --lead-from: calc(26.3% + 1.05px)"></span>
+            <span style="--at: 63.415%; --length: 13.821%"></span>
+            <span style="--at: 77.236%; --length: 12.195%; --lead-from: 0%"></span>
+            <span style="--at: 91.057%; --length: 8.943%"></span>
+          </div>
+          <div class="timeline__years">
+            <span style="--at: 3.252%">2017</span>
+            <span style="--at: 13.008%">2018</span>
+            <span style="--at: 22.764%">2019</span>
+            <span style="--at: 32.52%">2020</span>
+            <span style="--at: 42.276%">2021</span>
+            <span style="--at: 52.033%">2022</span>
+            <span style="--at: 61.789%">2023</span>
+            <span style="--at: 71.545%">2024</span>
+            <span style="--at: 81.301%">2025</span>
+            <span style="--at: 91.057%">2026</span>
+          </div>
+        </div>
+        <div class="legend"><span class="legend__lead">Lead roles</span><span class="legend__developer">Developer roles</span></div>
+
+        <div class="jobs">
+          <article class="job">
+            <header class="job__header">
+              <img src="assets/companies/invincible-gg.jpg" alt="" />
+              <div>
+                <h3 class="job__company">Invincible GG</h3>
+                <p class="job__years">2026 – now</p>
+              </div>
+            </header>
+            <p class="job__role">Unity Developer</p>
+            <p class="job__summary">Owners Club: progression, gear and race analysis.</p>
+          </article>
+          <article class="job">
+            <header class="job__header">
+              <img src="assets/companies/harmony-games.jpg" alt="" />
+              <div>
+                <h3 class="job__company">Harmony Games</h3>
+                <p class="job__years">2024 – 2025</p>
+              </div>
+            </header>
+            <p class="job__role">Lead Unity Developer</p>
+            <p class="job__summary">Client architecture from scratch. Two games shipped.</p>
+          </article>
+          <article class="job">
+            <header class="job__header">
+              <img src="assets/companies/voodoo.jpg" alt="" />
+              <div>
+                <h3 class="job__company">Voodoo</h3>
+                <p class="job__years">2023 – 2024</p>
+              </div>
+            </header>
+            <p class="job__role">Unity Developer</p>
+            <p class="job__summary">Rebuilt the core of Hole.io, one of the most installed games in the world.</p>
+          </article>
+          <article class="job">
+            <header class="job__header">
+              <img src="assets/companies/hexacore.jpg" alt="" />
+              <div>
+                <h3 class="job__company">Hexacore</h3>
+                <p class="job__years">2021 – 2023</p>
+              </div>
+            </header>
+            <p class="job__role">Lead Unity Developer</p>
+            <p class="job__summary">Multiplayer game from scratch. Hired and led the team.</p>
+          </article>
+          <article class="job">
+            <header class="job__header">
+              <img src="assets/companies/tripledot-studios.jpg" alt="" />
+              <div>
+                <h3 class="job__company">Tripledot Studios</h3>
+                <p class="job__years">2019 – 2021</p>
+              </div>
+            </header>
+            <p class="job__role">Lead Unity Developer</p>
+            <p class="job__summary">Real-money gaming platform, from deposit to payout.</p>
+          </article>
+          <article class="job">
+            <header class="job__header">
+              <img src="assets/companies/playgendary.jpg" alt="" />
+              <div>
+                <h3 class="job__company">Playgendary</h3>
+                <p class="job__years">2016 – 2019</p>
+              </div>
+            </header>
+            <p class="job__role">Unity Developer</p>
+            <p class="job__summary">Bowmasters, Tank Stars and four more. 500M+ installs.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="container">
+        <header class="section-heading"><h2>What I bring.</h2></header>
+        <div class="strengths">
+          <article class="strength">
+            <h3>Architecture that lasts.</h3>
+            <p>Client architectures built from zero that whole studios ship game after game on.</p>
+          </article>
+          <article class="strength">
+            <h3>Teams that ship.</h3>
+            <p>Led teams at three studios: hiring, mentoring, planning and code review.</p>
+          </article>
+          <article class="strength">
+            <h3>Multiplayer and real money.</h3>
+            <p>Deterministic online gameplay, and a cash platform with payments and payouts.</p>
+          </article>
+          <article class="strength">
+            <h3>Agentic engineering.</h3>
+            <p>Claude Code, Codex and MCP in my daily loop: agents build features, tools and tests, and I review every line.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="container">
+        <header class="section-heading">
+          <h2>All 14 games.</h2>
+          <p>You can play most of them today.</p>
+        </header>
+        <ul class="all-games">
+          <li>
+            <a href="https://apps.apple.com/us/app/owners-club/id1466296310" target="_blank" rel="noopener">
+              <img src="assets/games/owners-club/icon.jpg" alt="" loading="lazy" /> Owners Club <small>Invincible GG</small>
+            </a>
+          </li>
+          <li>
+            <a href="https://apps.apple.com/us/app/hole-io-original-hole-game/id1389111413" target="_blank" rel="noopener">
+              <img src="assets/games/hole-io/icon.jpg" alt="" loading="lazy" /> Hole.io <small>Voodoo</small>
+            </a>
+          </li>
+          <li>
+            <a href="https://apps.apple.com/us/app/bowmasters-multiplayer-games/id1118431695" target="_blank" rel="noopener">
+              <img src="assets/games/bowmasters/icon.jpg" alt="" loading="lazy" /> Bowmasters <small>Playgendary</small>
+            </a>
+          </li>
+          <li>
+            <a href="https://apps.apple.com/us/app/tank-stars/id1347123739" target="_blank" rel="noopener">
+              <img src="assets/games/tank-stars/icon.jpg" alt="" loading="lazy" /> Tank Stars <small>Playgendary</small>
+            </a>
+          </li>
+          <li>
+            <a href="https://apps.apple.com/us/app/partymasters-fun-idle-game/id1323088931" target="_blank" rel="noopener">
+              <img src="assets/games/partymasters/icon.jpg" alt="" loading="lazy" /> Partymasters <small>Playgendary</small>
+            </a>
+          </li>
+          <li>
+            <a href="https://apps.apple.com/us/app/racemasters-clash-of-cars/id1449464432" target="_blank" rel="noopener">
+              <img src="assets/games/racemasters/icon.jpg" alt="" loading="lazy" /> Racemasters <small>Playgendary</small>
+            </a>
+          </li>
+          <li><img src="assets/games/shoot-up/icon.jpg" alt="" loading="lazy" /> Shoot Up <small>Playgendary</small></li>
+          <li><img src="assets/games/kitten-gun/icon.jpg" alt="" loading="lazy" /> Kitten Gun <small>Playgendary</small></li>
+          <li><img src="assets/games/solitaire-fortune/icon.jpg" alt="" loading="lazy" /> Solitaire Fortune <small>Tripledot</small></li>
+          <li><img src="assets/games/sudoku-friends/icon.jpg" alt="" loading="lazy" /> Sudoku Friends <small>Tripledot</small></li>
+          <li>
+            <a href="https://x.com/pocketspacegg" target="_blank" rel="noopener">
+              <img src="assets/games/pocket-space/icon.jpg" alt="" loading="lazy" /> Pocket Space <small>Hexacore</small>
+            </a>
+          </li>
+          <li>
+            <a href="https://apps.apple.com/us/app/dna-evolution-3d/id1581951555" target="_blank" rel="noopener">
+              <img src="assets/games/dna-evolution-3d/icon.jpg" alt="" loading="lazy" /> DNA Evolution 3D <small>Hexacore</small>
+            </a>
+          </li>
+          <li>
+            <a href="https://apps.apple.com/us/app/domino-delights/id6736374327" target="_blank" rel="noopener">
+              <img src="assets/games/domino-delights/icon.jpg" alt="" loading="lazy" /> Domino Delights <small>Harmony Games</small>
+            </a>
+          </li>
+          <li>
+            <a href="https://apps.apple.com/us/app/zombie-match-3d/id6743495619" target="_blank" rel="noopener">
+              <img src="assets/games/zombie-match-3d/icon.jpg" alt="" loading="lazy" /> Zombie Match 3D <small>Harmony Games</small>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="contact container" id="contact">
+        <h2>Let’s build the next one.</h2>
+        <p>Open to remote lead and senior Unity roles.</p>
+        <div class="actions">
+          <a class="button" href="mailto:30secondstotort@gmail.com">Email me</a><a href="https://linkedin.com/in/oleg-batura-541ba812b" target="_blank" rel="noopener">LinkedIn</a
+          ><a href="cv.pdf" download>Download CV</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__content container">
+        <span>© 2026 Oleg Batura. Warsaw, Poland.</span>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" data-theme-option="light">Light</button><button type="button" data-theme-option="dark">Dark</button
+          ><button type="button" data-theme-option="auto">Auto</button>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

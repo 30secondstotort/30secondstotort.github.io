@@ -1,0 +1,272 @@
+/* Animated layers that js/effects adds to the cards. They sit between the background and the content. */
+
+.effect-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* A small canvas that follows an object instead of covering the whole card. */
+.effect-sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* js/ui/pause-offscreen.js sets this on blocks that are out of view. */
+.is-offscreen,
+.is-offscreen * {
+  animation-play-state: paused !important;
+}
+
+/* Sun rays are blurred images baked in advance. Only their opacity and angle change. */
+.sun-rays {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sun-rays i {
+  position: absolute;
+  top: var(--sun-y);
+  left: var(--rays-x);
+  width: var(--rays-size);
+  height: var(--rays-size);
+  background-size: 100% 100%;
+  animation: sun-rays 11s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.sun-rays i:nth-child(2) {
+  animation-duration: 15s;
+  animation-delay: -6s;
+  animation-direction: alternate-reverse;
+}
+
+.sun-rays i:nth-child(3) {
+  animation-duration: 19s;
+  animation-delay: -11s;
+}
+
+@keyframes sun-rays {
+  from {
+    opacity: 0.5;
+    transform: rotate(-0.8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(0.8deg);
+  }
+}
+
+.sun-rays--sunset {
+  background: radial-gradient(
+    circle var(--glow-radius) at var(--sun-x) var(--sun-y),
+    rgb(255 190 110 / 28%),
+    rgb(255 160 90 / 8%) 50%,
+    rgb(255 150 80 / 0%)
+  );
+}
+
+.sun-rays--sunset i {
+  transform-origin: 100% 0;
+}
+
+.sun-rays--sunset i:nth-child(1) {
+  background-image: url('../assets/effects/rays-sunset-1.webp');
+}
+
+.sun-rays--sunset i:nth-child(2) {
+  background-image: url('../assets/effects/rays-sunset-2.webp');
+}
+
+.sun-rays--sunset i:nth-child(3) {
+  background-image: url('../assets/effects/rays-sunset-3.webp');
+}
+
+.sun-rays--daylight {
+  z-index: 0;
+  background: radial-gradient(
+    circle var(--glow-radius) at var(--sun-x) var(--sun-y),
+    rgb(255 250 210 / 60%),
+    rgb(255 245 200 / 0%)
+  );
+}
+
+/* The daylight falls on everything, but only a part of it on the text, which has to stay readable. */
+.card:has(> .sun-rays--daylight) > :is(.card__studio, .card__title, .card__text, .card__links) {
+  position: relative;
+  z-index: 1;
+  opacity: 0.76;
+}
+
+.sun-rays--daylight i {
+  transform-origin: 0 0;
+}
+
+.sun-rays--daylight i:nth-child(1) {
+  background-image: url('../assets/effects/rays-sun-1.webp');
+}
+
+.sun-rays--daylight i:nth-child(2) {
+  background-image: url('../assets/effects/rays-sun-2.webp');
+}
+
+.sun-rays--daylight i:nth-child(3) {
+  background-image: url('../assets/effects/rays-sun-3.webp');
+}
+
+/* Pocket Space: a shooting star */
+.meteor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  height: 1.6px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0%), #fff);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 100% 50%;
+  will-change: transform, opacity;
+}
+
+.meteor::after {
+  content: '';
+  position: absolute;
+  top: -0.8px;
+  right: -1.6px;
+  width: 3.2px;
+  height: 3.2px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Domino Delights: the gradient is the ground under the grass */
+.meadow {
+  inset: auto 0 0;
+  height: 68%;
+  background: linear-gradient(180deg, rgb(142 220 84 / 0%) 22%, rgb(110 190 60 / 70%) 46%, #4f9e2c 70%, #3a8222 100%);
+}
+
+.ladybug {
+  z-index: 3;
+  width: 90px;
+  height: 90px;
+  filter: saturate(1.15) contrast(1.05) brightness(1.04);
+}
+
+/* Bowmasters and Tank Stars: a click is a shot */
+.card--bowmasters {
+  --aim-color: #ea4360;
+}
+
+.card--bowmasters.is-aimed-at {
+  cursor:
+    url('../assets/games/bowmasters/crosshair.svg') 16 16,
+    crosshair;
+}
+
+.card--tank-stars {
+  --aim-color: #ffb20e;
+}
+
+.card--tank-stars.is-aimed-at {
+  cursor:
+    url('../assets/games/tank-stars/crosshair.svg') 16 16,
+    crosshair;
+}
+
+.target-mark {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.target-mark::before,
+.target-mark::after {
+  content: '';
+  position: absolute;
+  inset: -22px;
+  border: 2.5px solid var(--aim-color);
+  border-radius: 50%;
+  opacity: 0;
+  animation: target-mark 0.5s ease-out;
+}
+
+.target-mark::after {
+  animation-delay: 0.12s;
+}
+
+@keyframes target-mark {
+  from {
+    opacity: 0.9;
+    transform: scale(0.2);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* Hole.io: while the hole is under the mouse it is the cursor, except behind the phones and near the links */
+.hole-is-cursor {
+  cursor: none;
+}
+
+.hole-is-cursor :is(.phone, .card__links) {
+  cursor: default;
+}
+
+.hole-is-cursor .card__links {
+  position: relative;
+  z-index: 1;
+}
+
+/* The mouse comes back a little before it reaches a link, so the link is easy to hit. */
+.hole-is-cursor .card__links::before {
+  content: '';
+  position: absolute;
+  inset: -26px -44px;
+  z-index: -1;
+}
+
+/* Hole.io: score of the mini-game */
+.hole-score {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  z-index: 2;
+  display: flex;
+  gap: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgb(22 14 78 / 72%);
+  color: rgb(255 255 255 / 75%);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.hole-score b {
+  margin-left: 4px;
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun-rays i {
+    opacity: 0.75;
+    animation: none;
+  }
+}
