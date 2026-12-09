@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oleg Batura — Lead Unity Developer</title>
+<meta name="description" content="Lead Unity Developer. 9+ years in mobile games, 800M+ installs. Bowmasters, Tank Stars, Hole.io.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d12; --bg2:#12151c; --card:#161a23; --line:#232837;
+    --text:#e8eaf0; --muted:#8a90a2; --accent:#7c5cff; --accent2:#22d3ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",monospace}
+  .todo{background:#ffcc0033;color:#ffd84d;border-radius:4px;padding:0 4px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(11,13,18,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:28px;align-items:center;font-size:14px;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;transition:.2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{filter:brightness(1.15)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent)}
+
+  /* hero */
+  .hero{padding:96px 0 72px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-200px -200px auto auto;width:600px;height:600px;background:radial-gradient(circle,#7c5cff33,transparent 65%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:99px;margin-bottom:24px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e}
+  h1{font-size:clamp(40px,6vw,64px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+  .role{font-size:20px;color:var(--accent2);margin:12px 0 20px;font-weight:600}
+  .tagline{font-size:18px;color:var(--muted);max-width:560px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .avatar{object-fit:cover;width:220px;height:220px;border-radius:28px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:88px;font-weight:800;color:#0b0d12;box-shadow:0 20px 60px #7c5cff40}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .stat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(90deg,var(--text),var(--accent2));-webkit-background-clip:text;color:transparent}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  /* sections */
+  section{padding:80px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:40px}
+  .sec-num{color:var(--accent);font-size:14px}
+  h2{font-size:34px;letter-spacing:-.02em}
+  .about p{color:var(--muted);font-size:17px;max-width:760px;margin-bottom:16px}
+  .about p b{color:var(--text);font-weight:600}
+  .facts{display:flex;gap:32px;flex-wrap:wrap;margin-top:28px;font-size:14px}
+  .facts div span{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .exp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:.25s}
+  .exp:hover{border-color:#7c5cff80;transform:translateY(-3px)}
+  .exp h3{font-size:19px;margin-bottom:8px}
+  .exp p{color:var(--muted);font-size:15px;margin-bottom:18px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:12px;padding:5px 10px;border-radius:7px;background:#7c5cff1a;color:#b9a8ff;border:1px solid #7c5cff33}
+
+  /* work */
+  .job{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:36px 0;border-bottom:1px dashed var(--line)}
+  .job:last-child{border-bottom:none}
+  .job-meta .period{font-size:13px;color:var(--muted)}
+  .job-meta .co{font-size:20px;font-weight:700;margin-top:4px}
+  .now{display:inline-block;font-size:11px;background:#22c55e22;color:#4ade80;padding:2px 8px;border-radius:99px;margin-top:8px}
+  .job-title{font-weight:600;font-size:17px;margin-bottom:10px}
+  .job ul{list-style:none;color:var(--muted);font-size:15px}
+  .job li{padding-left:18px;position:relative;margin-bottom:6px}
+  .job li::before{content:"▸";position:absolute;left:0;color:var(--accent)}
+  .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
+  .game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:.25s}
+  .game:hover{border-color:#22d3ee80}
+  .game-top{display:flex;gap:12px;align-items:center}
+  .icon{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;flex-shrink:0}
+  .game h4{font-size:15px}
+  .plat{font-size:11px;color:var(--muted)}
+  .game p{font-size:13px;color:var(--muted)}
+  .game-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+  .status{font-size:11px;padding:3px 8px;border-radius:6px;background:#22d3ee1a;color:#67e8f9}
+  .stores{display:flex;gap:10px;font-size:12px}
+  .stores a{color:var(--muted);border-bottom:1px solid var(--line)}
+  .stores a:hover{color:var(--text)}
+
+  .co-row{display:flex;align-items:center;gap:12px;margin-top:8px}
+  .co-row .co{margin-top:0}
+  .logo-img{width:44px;height:44px;border-radius:12px;flex-shrink:0;object-fit:cover;background:#fff;display:grid;place-items:center;font-weight:800;color:#fff;font-size:18px}
+  .logo-img.wide{object-position:left center;background:#1a1d25}
+  img.icon{object-fit:cover;box-shadow:0 6px 18px #0006}
+  .status.off{background:#ffffff10;color:var(--muted)}
+  .game:hover img.icon{transform:scale(1.05)} img.icon{transition:transform .25s}
+  footer{border-top:1px solid var(--line);padding:56px 0;text-align:center}
+  footer h2{margin-bottom:12px}
+  footer p{color:var(--muted);margin-bottom:28px}
+  footer .cta{justify-content:center}
+  .copy{margin-top:40px;font-size:13px;color:var(--muted)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:800px){
+    .hero-grid{grid-template-columns:1fr}
+    .avatar{width:140px;height:140px;font-size:56px;order:-1}
+    .stats{grid-template-columns:1fr 1fr}
+    .grid2{grid-template-columns:1fr}
+    .job{grid-template-columns:1fr;gap:12px}
+    .links a:not(.btn){display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">oleg<span>.</span>batura</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#work">Work</a>
+      <a href="cv.pdf" class="btn btn-primary" download>Download CV</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="badge"><span class="dot"></span>Open to remote Lead / Senior Unity roles</div>
+        <h1>Oleg Batura</h1>
+        <div class="role">Lead Unity Developer · Mobile Games</div>
+        <p class="tagline">I build mobile games from prototype to global release: scalable architecture, multiplayer, performance, and teams that ship. Bowmasters, Tank Stars, Hole.io.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="mailto:30secondstotort@gmail.com">Get in touch</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/oleg-batura-541ba812b" target="_blank">LinkedIn</a>
+          <a class="btn btn-ghost" href="cv.pdf" download>CV (PDF)</a>
+        </div>
+      </div>
+      <img class="avatar" src="img/oleg-batura.jpg" alt="Oleg Batura">
+    </div>
+
+    <div class="stats">
+      <div class="stat reveal"><b>9+</b><span>years in mobile game dev</span></div>
+      <div class="stat reveal"><b>800M+</b><span>total installs</span></div>
+      <div class="stat reveal"><b>13</b><span>games released</span></div>
+      <div class="stat reveal"><b>3.5+</b><span>years as Lead</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="sec-head"><span class="sec-num mono">01</span><h2>About</h2></div>
+    <p class="reveal">I'm a <b>Unity developer with 9+ years of experience</b> building mobile games from prototype to global release. I specialize in <b>scalable modular architectures</b>, performance optimization, multiplayer systems and technical leadership.</p>
+    <p class="reveal">I've shipped multiple hit games with <b>800M+ total installs</b>, built complex projects from scratch, improved development pipelines, and led engineering teams at Harmony Games, Hexacore and Tripledot Studios.</p>
+    <div class="facts reveal">
+      <div><span>Location</span>Warsaw, Poland · Remote</div>
+      <div><span>Platforms</span>iOS, Android, WebGL, tvOS</div>
+      <div><span>Education</span>BSc Applied Mathematics &amp; CS, Belarusian State University</div>
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">02</span><h2>Expertise</h2></div>
+    <div class="grid2">
+      <div class="exp reveal">
+        <h3>Architecture &amp; Programming</h3>
+        <p>Modular architectures built from scratch: HMVC, dependency injection, async and reactive flows, ECS.</p>
+        <div class="tags"><span class="tag">C# / .NET</span><span class="tag">MVC / HMVC</span><span class="tag">VContainer</span><span class="tag">UniTask</span><span class="tag">R3</span><span class="tag">MessagePipe</span><span class="tag">Entitas</span><span class="tag">SOLID</span></div>
+      </div>
+      <div class="exp reveal">
+        <h3>Multiplayer</h3>
+        <p>Deterministic ECS netcode, matchmaking, real-time PvP and client-server logic.</p>
+        <div class="tags"><span class="tag">Photon Quantum</span><span class="tag">Photon Realtime</span><span class="tag">PUN</span><span class="tag">WebSocket</span><span class="tag">HTTP</span><span class="tag">Unity Gaming Services</span></div>
+      </div>
+      <div class="exp reveal">
+        <h3>Performance Optimization</h3>
+        <p>Memory, rendering, UI and physics: lower CPU/GPU overhead, stable frame rates, smaller builds.</p>
+        <div class="tags"><span class="tag">Addressables</span><span class="tag">GC</span><span class="tag">Unity Profiler</span><span class="tag">Memory Profiler</span><span class="tag">Frame Debugger</span></div>
+      </div>
+      <div class="exp reveal">
+        <h3>Leadership &amp; Pipelines</h3>
+        <p>Hiring, mentoring, sprint planning, estimation and code review. CI/CD and AI-assisted development.</p>
+        <div class="tags"><span class="tag">Team Lead</span><span class="tag">Unity Cloud Build</span><span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">TestFlight</span><span class="tag">Claude Code</span><span class="tag">Codex</span></div>
+      </div>
+      <div class="exp reveal">
+        <h3>Gameplay &amp; Animation</h3>
+        <p>Core gameplay, meta and LiveOps features, physics-based systems (ragdoll, IK), animation pipelines.</p>
+        <div class="tags"><span class="tag">DOTween</span><span class="tag">PrimeTween</span><span class="tag">Spine</span><span class="tag">Cinemachine</span><span class="tag">Feel</span></div>
+      </div>
+      <div class="exp reveal">
+        <h3>SDKs &amp; Tooling</h3>
+        <p>Ads, analytics, A/B testing and remote config integrations, custom editor tools for designers.</p>
+        <div class="tags"><span class="tag">AppLovin</span><span class="tag">Firebase</span><span class="tag">Amplitude</span><span class="tag">Odin Inspector</span><span class="tag">I2 Localization</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">03</span><h2>Work</h2></div>
+    <div id="jobs"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Let's build something</h2>
+    <p>Open to remote Lead / Senior Unity roles in mobile games.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="mailto:30secondstotort@gmail.com">30secondstotort@gmail.com</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/oleg-batura-541ba812b" target="_blank">LinkedIn</a>
+    </div>
+    <div class="copy">© 2026 Oleg Batura</div>
+  </div>
+</footer>
+
+<script>
+// ===== Edit your experience here =====
+const JOBS = [
+  { co:"Invincible GG", logo:"img/companies/invincible-gg.jpg", lc:"#f43f5e,#7c2d12", period:"Jan 2026 — Present", now:true, title:"Unity Developer", loc:"Remote",
+    points:[
+      "Core gameplay for a mobile horse racing simulator: horse progression and gear systems.",
+      "Designed a simulation-based race analysis system that generates data-driven goals and hints for players.",
+      "Telemetry collection and in-game visualization together with the tech art department.",
+      "Custom Unity editor tools for data management, streamlining game designers' workflow."],
+    games:[] },
+  { co:"Harmony Games", logo:"img/companies/harmony-games.jpg", lc:"#8b5cf6,#5b21b6", period:"Aug 2024 — Oct 2025", title:"Lead Unity Developer", loc:"Remote",
+    points:[
+      "Built a scalable architecture from scratch for current and future projects: HMVC, VContainer, UniTask, R3, MessagePipe, Addressables.",
+      "Owned key systems: gameplay, meta, LiveOps, UI, custom level editors, backend integration.",
+      "Planned development: task decomposition, estimations, workload distribution.",
+      "Used AI tools (Claude Code, Cursor) to speed up features and raise code quality; set up Unity Cloud Build and TestFlight."],
+    games:[
+      { name:"Domino Delights", icon:"img/games/harmony-games_domino-delights.jpg", ios:"https://apps.apple.com/us/app/domino-delights/id6736374327", gp:"https://play.google.com/store/apps/details?id=com.harmonygames.dominodelights", desc:"Casual domino puzzle game.", status:"Built from scratch", c:["#f59e0b","#b45309"] },
+      { name:"Zombie Match 3D", icon:"img/games/harmony-games_zombie-match-3d.jpg", ios:"https://apps.apple.com/us/app/zombie-match-3d/id6743495619", gp:"https://play.google.com/store/apps/details?id=com.calmplay.zombie", desc:"Match-3D puzzle with a zombie theme.", status:"Built from scratch", c:["#84cc16","#166534"] } ] },
+  { co:"Voodoo", logo:"img/companies/voodoo.jpg", lc:"#111827,#000", period:"Mar 2023 — Aug 2024", title:"Unity Developer", loc:"Remote",
+    points:[
+      "Key gameplay and UI features for a global hit game.",
+      "Rebuilt major parts of the architecture on MVC and SOLID, removing tech debt and speeding up feature work.",
+      "Optimized rendering, UI and physics for lower CPU/GPU overhead and stable frame rate.",
+      "Addressables + Cloud Content Delivery for flexible updates and smaller builds; CI/CD on TeamCity Cloud."],
+    games:[
+      { name:"Hole.io", icon:"img/games/voodoo_hole-io.jpg", ios:"https://apps.apple.com/us/app/hole-io-original-hole-game/id1389111413", gp:"https://play.google.com/store/apps/details?id=io.voodoo.holeio", desc:"300M+ installs, Top-40 App Store.", status:"Live", c:["#6d28d9","#111827"] } ] },
+  { co:"Hexacore", logo:"img/companies/hexacore.jpg", lc:"#0ea5e9,#312e81", period:"Aug 2021 — Mar 2023", title:"Lead Unity Developer", sub:"Unity Developer → Lead (Jan 2022)", loc:"Remote",
+    points:[
+      "Built a multiplayer Web3 game from scratch on deterministic ECS netcode (Photon Quantum).",
+      "Core systems: map generation, combat, inventory, navigation, AI; matchmaking on Photon Realtime.",
+      "Led hiring, mentoring, sprint planning and code reviews.",
+      "Hyper-casual development: Addressables memory optimization, SayGames SDK integration."],
+    games:[
+      { name:"Pocket Space", desc:"Hyper-casual title.", status:"Delisted", c:["#0ea5e9","#1e3a8a"] },
+      { name:"DNA Evolution 3D", icon:"img/games/hexacore_dna-evolution-3d.jpg", ios:"https://apps.apple.com/us/app/dna-evolution-3d/id1581951555", gp:"https://play.google.com/store/apps/details?id=com.dna.evolutionrunner", desc:"Hyper-casual evolution runner.", status:"Live", c:["#ec4899","#7e22ce"] } ] },
+  { co:"Tripledot Studios", logo:"img/companies/tripledot-studios.jpg", lc:"#3b82f6,#10b981", period:"Aug 2019 — Aug 2021", title:"Lead Unity Developer", sub:"Unity Developer → Lead (Oct 2020)", loc:"Minsk",
+    points:[
+      "Developed Tripledot Fortune, a multiplayer real-money gaming platform.",
+      "Designed a legally compliant deposit/withdrawal pipeline; integrated PayPal Braintree.",
+      "Built multiplayer casual games from scratch: client-server logic (HTTP, WebSocket), native iOS/Android plug-ins.",
+      "Led mentoring, sprint planning and code reviews."],
+    games:[
+      { name:"Solitaire Fortune", desc:"Multiplayer real-money solitaire.", status:"Delisted", c:["#10b981","#064e3b"] },
+      { name:"Sudoku Friends", desc:"Multiplayer sudoku.", status:"Delisted", c:["#3b82f6","#312e81"] } ] },
+  { co:"Playgendary", logo:"img/companies/playgendary.jpg", lc:"#f59e0b,#b91c1c", period:"Sep 2016 — Aug 2019", title:"Unity Developer", loc:"Minsk",
+    points:[
+      "Developed multiple large mobile titles from scratch and maintained live games — 500M+ total installs.",
+      "Core architecture, UI, physics-based systems (ragdoll, IK), animation pipelines, real-time multiplayer.",
+      "ECS (Entitas), Spine, 2D Toolkit, asset optimization; ads/analytics SDKs, remote config, A/B tests, native plugins.",
+      "Organized internal meetups to share best practices."],
+    games:[
+      { name:"Bowmasters", icon:"img/games/playgendary_bowmasters.jpg", ios:"https://apps.apple.com/us/app/bowmasters-multiplayer-games/id1118431695", gp:"https://play.google.com/store/apps/details?id=com.playgendary.bowmasters", desc:"Physics-based archery duels.", status:"Live", c:["#ef4444","#f59e0b"] },
+      { name:"Tank Stars", icon:"img/games/playgendary_tank-stars.jpg", ios:"https://apps.apple.com/us/app/tank-stars/id1347123739", gp:"https://play.google.com/store/apps/details?id=com.playgendary.tanks", desc:"Turn-based tank artillery battles.", status:"Live", c:["#16a34a","#065f46"] },
+      { name:"Partymasters", icon:"img/games/playgendary_partymasters.jpg", ios:"https://apps.apple.com/us/app/partymasters-fun-idle-game/id1323088931", gp:"https://play.google.com/store/apps/details?id=com.playgendary.partymasters", desc:"Party mini-games collection.", status:"Live", c:["#ec4899","#8b5cf6"] },
+      { name:"Racemasters", icon:"img/games/playgendary_racemasters.jpg", ios:"https://apps.apple.com/us/app/racemasters-clash-of-cars/id1449464432", desc:"Racing game.", status:"Live", c:["#f97316","#7c2d12"] },
+      { name:"Shoot Up", desc:"Arcade shooter.", status:"Delisted", c:["#06b6d4","#0e7490"] },
+      { name:"Kitten Gun", desc:"Physics-based arcade game.", status:"Delisted", c:["#a855f7","#581c87"] } ] },
+];
+
+document.getElementById('jobs').innerHTML = JOBS.map(j => `
+  <div class="job reveal">
+    <div class="job-meta">
+      <div class="period mono">${j.period}</div>
+      <div class="co-row">${j.logo ? `<img class="logo-img" src="${j.logo}" alt="${j.co} logo" onerror="this.outerHTML='<div class=&quot;logo-img&quot; style=&quot;background:linear-gradient(135deg,${j.lc})&quot;>${j.co[0]}</div>'">` : `<div class="logo-img" style="background:linear-gradient(135deg,${j.lc})">${j.co[0]}</div>`}<div class="co">${j.co}</div></div>
+      <div class="period">${j.loc}</div>
+      ${j.now ? '<span class="now">Current</span>' : ''}
+    </div>
+    <div>
+      <div class="job-title">${j.title}</div>
+      ${j.sub ? `<div class="period" style="margin:-6px 0 10px">${j.sub}</div>` : ''}
+      <ul>${j.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      ${j.games.length ? `<div class="games">${j.games.map(g => `
+        <div class="game">
+          <div class="game-top">${g.icon ? `<img class="icon" src="${g.icon}" alt="${g.name} icon" loading="lazy" onerror="this.outerHTML='<div class=&quot;icon&quot; style=&quot;background:linear-gradient(135deg,${g.c[0]},${g.c[1]})&quot;>${g.name[0]}</div>'">` : `<div class="icon" style="background:linear-gradient(135deg,${g.c[0]},${g.c[1]})">${g.name[0]}</div>`}
+            <div><h4>${g.name}</h4><div class="plat">${[g.ios&&'iOS',g.gp&&'Android'].filter(Boolean).join(' · ') || 'iOS · Android'}</div></div></div>
+          <p>${g.desc}</p>
+          <div class="game-foot"><span class="status${g.status==='Delisted'?' off':''}">${g.status}</span>
+            <div class="stores">${g.ios ? `<a href="${g.ios}" target="_blank">App Store</a>` : ''}${g.gp ? `<a href="${g.gp}" target="_blank">Google Play</a>` : ''}</div></div>
+        </div>`).join('')}</div>` : ''}
+    </div>
+  </div>`).join('');
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
